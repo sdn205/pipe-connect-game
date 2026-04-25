@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="接水管图标">
+  <rect width="512" height="512" rx="112" fill="#fff4d7"/>
+  <path d="M92 260h152V136" fill="none" stroke="#263746" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244 136h176v176H292" fill="none" stroke="#263746" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M244 136h176" fill="none" stroke="#12a8f5" stroke-width="34" stroke-linecap="round"/>
+  <path d="M420 312H292" fill="none" stroke="#12a8f5" stroke-width="34" stroke-linecap="round"/>
+  <path d="M254 372c38-42 54-74 54-74s54 72 54 116a54 54 0 0 1-108 0c0-14 0-27 0-42z" fill="#12a8f5"/>
+</svg>

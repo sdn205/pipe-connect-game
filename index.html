@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0b74c9" />
+    <title>接水管 · Pipe Connect</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./assets/icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <section id="startScreen" class="screen start-screen" aria-labelledby="startTitle">
+        <div class="hero-art" aria-hidden="true">
+          <span class="hero-pipe hero-pipe-a"></span>
+          <span class="hero-pipe hero-pipe-b"></span>
+          <span class="hero-drop"></span>
+        </div>
+        <h1 id="startTitle">接水管</h1>
+        <p class="hero-copy">选择一种模式，解锁关卡，把亮蓝色水流从入口接到出口。</p>
+        <div class="mode-grid" aria-label="选择模式">
+          <button id="easyModeButton" class="mode-button" type="button" data-mode="easy">
+            <span>简单</span>
+            <strong>5×5</strong>
+            <small>20关 · 已解锁第1关</small>
+          </button>
+          <button id="hardModeButton" class="mode-button is-hard" type="button" data-mode="hard">
+            <span>困难</span>
+            <strong>8×8</strong>
+            <small>1000关 · 已解锁第1关</small>
+          </button>
+        </div>
+      </section>
+
+      <section id="levelScreen" class="screen level-screen" hidden aria-labelledby="levelSelectTitle">
+        <header class="game-header">
+          <div class="level-nav-actions">
+            <button id="levelBackButton" class="ghost-button" type="button">返回</button>
+            <button id="chapterButton" class="ghost-button chapter-button" type="button">章节</button>
+          </div>
+          <div class="level-title-block">
+            <p id="levelModeText" class="eyebrow">简单 · 5×5</p>
+            <h2 id="levelSelectTitle">选择关卡</h2>
+          </div>
+        </header>
+        <p id="levelProgressText" class="message-text">通关前一关后解锁下一关。</p>
+        <div id="levelGrid" class="level-grid" aria-label="关卡列表"></div>
+        <nav class="level-pager" aria-label="关卡分页">
+          <button id="prevPageButton" class="secondary-button" type="button">上一页</button>
+          <button id="currentProgressButton" class="secondary-button" type="button">当前进度</button>
+          <button id="nextPageButton" class="secondary-button" type="button">下一页</button>
+        </nav>
+      </section>
+
+      <section id="chapterScreen" class="screen level-screen chapter-screen" hidden aria-labelledby="chapterSelectTitle">
+        <header class="game-header">
+          <button id="chapterBackButton" class="ghost-button" type="button">返回</button>
+          <div class="level-title-block">
+            <p id="chapterModeText" class="eyebrow">困难 · 8×8</p>
+            <h2 id="chapterSelectTitle">选择章节</h2>
+          </div>
+        </header>
+        <p id="chapterProgressText" class="message-text">每章 100 关，点击章节快速跳转。</p>
+        <div id="chapterGrid" class="chapter-grid" aria-label="章节列表"></div>
+      </section>
+
+      <main id="gameScreen" class="screen game-screen" hidden>
+        <header class="game-header">
+          <button id="menuButton" class="ghost-button" type="button" aria-haspopup="dialog">关卡</button>
+          <div class="game-title-block">
+            <p id="gameModeText" class="eyebrow">简单 · 5×5</p>
+            <h2>接水管</h2>
+          </div>
+        </header>
+
+        <section class="status-panel" aria-label="关卡状态">
+          <div class="stat-block">
+            <span>关卡</span>
+            <strong id="levelText">1</strong>
+          </div>
+          <div class="stat-block">
+            <span>步数</span>
+            <strong id="stepsText">0</strong>
+          </div>
+          <div class="stat-block">
+            <span>最佳</span>
+            <strong id="bestText">—</strong>
+          </div>
+          <div class="stat-block">
+            <span>提示</span>
+            <strong id="hintsText">1</strong>
+          </div>
+        </section>
+
+        <section class="board-section" aria-label="接水管棋盘">
+          <div class="board-frame">
+            <div id="board" class="board" role="grid" aria-label="管道网格"></div>
+          </div>
+        </section>
+
+        <section class="action-row" aria-label="游戏操作">
+          <button id="hintButton" class="secondary-button" type="button">提示</button>
+          <button id="resetButton" class="secondary-button" type="button">重置本关</button>
+        </section>
+
+        <p id="messageText" class="message-text" role="status" aria-live="polite">点击管道，让入口和出口连成一条通路。</p>
+      </main>
+    </div>
+
+    <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-card">
+        <button id="modalCloseButton" class="modal-close" type="button" aria-label="关闭">×</button>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody" class="modal-body"></div>
+        <div id="modalActions" class="modal-actions"></div>
+      </div>
+    </div>
+
+    <script src="./game.js"></script>
+    <script src="./app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "name": "接水管 Pipe Connect",
+  "short_name": "接水管",
+  "description": "无广告、可离线游玩的接水管益智小游戏。",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f0df",
+  "theme_color": "#0b74c9",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
